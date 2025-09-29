@@ -41,6 +41,7 @@ Para ver el proyecto en acción, es necesario abrir **tres terminales independie
 #### Ejecutar **shell**
 ```bash
 cd shell
+npm install
 npm run preview
 ```
 
@@ -48,11 +49,13 @@ npm run preview
 #### Ejecutar mfe1
 ```bash
 cd mfe1
+npm install
 npm run preview
 ```
 
 #### Ejecutar mfe2
 ```bash
 cd mfe2
+npm install
 npm run preview
 ```
