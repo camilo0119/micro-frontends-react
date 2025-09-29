@@ -19,7 +19,7 @@ Este ejemplo es ideal para:
 ## Clonar proyecto
 
 ```bash
-git clone 
+git clone git@github.com:haminton/micro-frontends-react.git
 ```
 
 ## Ejecutar el proyecto en local
