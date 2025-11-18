@@ -1,0 +1,14 @@
+{
+  "name": "mf",
+  "private": true,
+  "scripts": {
+    "install": "pnpm install",
+    "dev": "pnpm -r --parallel run dev",
+    "build": "pnpm -r run build",
+    "preview": "pnpm -r --parallel run preview",
+    "bootstrap:dev": "pnpm install && pnpm run dev-all",
+    "bootstrap:preview": "pnpm install && pnpm run preview-all"
+  },
+  "packageManager": "pnpm@9.9.0"
+}
+

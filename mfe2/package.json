@@ -4,10 +4,10 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node -e \"const port = process.env.MFE2_PORT ?? '3002'; console.log('[mfe2] ▶ Dev server: http://localhost:' + port);\" && vite",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite build && vite preview --port 3002"
+    "preview": "vite build && vite preview"
   },
   "dependencies": {
     "react": "^19.1.0",

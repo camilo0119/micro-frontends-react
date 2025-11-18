@@ -59,3 +59,47 @@ cd mfe2
 npm install
 npm run preview
 ```
+
+### Ejecución automática con pnpm
+
+También puedes automatizar todo el flujo instalando dependencias y levantando los tres proyectos en paralelo con un solo comando (requiere tener [`pnpm`](https://pnpm.io/installation) instalado globalmente):
+
+```bash
+pnpm run bootstrap:dev
+```
+
+Este comando:
+- Instala todas las dependencias definidas en `shell`, `mfe1` y `mfe2`.
+- Inicia el modo `dev` de cada proyecto de manera paralela (útil para desarrollo local).
+
+Si prefieres arrancar los entornos tal como se describe en la sección manual (compilando y sirviendo el build de Vite), puedes usar:
+
+```bash
+pnpm run bootstrap:preview
+```
+
+### Puertos asignados
+
+Cada micro frontend utiliza puertos fijos para que sea fácil identificarlos en los logs cuando ejecutes `pnpm run dev-all` o `pnpm run preview-all`:
+
+| Proyecto | Puerto por defecto |
+|----------|--------------------|
+| shell    | http://localhost:3000 |
+| mfe1     | http://localhost:3001 |
+| mfe2     | http://localhost:3002 |
+
+Cada script imprime una línea similar a `[mfe1] ▶ Dev server: http://localhost:3001`, de modo que en la salida de la consola siempre sabrás qué puerto corresponde a qué aplicación.
+
+Si necesitas cambiarlos (por ejemplo para evitar conflictos con otros servicios corriendo en tu máquina), basta con exportar las variables de entorno antes de ejecutar los comandos:
+
+```bash
+SHELL_PORT=4000 MFE1_PORT=4001 MFE2_PORT=4002 pnpm run dev-all
+```
+
+Los mismos valores se aplican tanto a `dev` como a `preview`, por lo que el `shell` continuará consumiendo los remotos en el puerto que definas sin requerir cambios adicionales en el código.
+
+> **Importante:** La shell consulta los `remoteEntry.js` usando los mismos puertos definidos arriba. Si alguno de los puertos está ocupado, ahora Vite abortará (gracias a `strictPort`) en lugar de moverse automáticamente a otro puerto — esto evitaba que los micro frontends cargaran y dejaba la pantalla en blanco. Si ves un error de “port is already in use”, libera el puerto o vuelve a ejecutar el comando con las variables de entorno ajustadas.
+
+> **Limitación de Vite MF:** El plugin `@originjs/vite-plugin-federation` solo genera `remoteEntry.js` cuando se ejecuta en modo *build/preview*. Por eso:
+> - Usa `pnpm run preview-all` (o `bootstrap:preview`) cuando quieras ver los micro frontends dentro del `shell`. Este comando primero construye todos los proyectos y luego inicia los servidores de preview en paralelo, asegurando que los `remoteEntry.js` estén disponibles antes de que el shell intente cargarlos.
+> - Usa `pnpm run dev` dentro de cada micro frontend solo cuando trabajes de forma aislada; en ese modo el `shell` no podrá consumirlos y mostrará pantalla en blanco con errores del tipo "Unexpected token `<`" o "404 Not Found" porque el `remoteEntry.js` no existe aún.

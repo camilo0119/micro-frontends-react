@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node -e \"const port = process.env.SHELL_PORT ?? '3000'; console.log('[shell] ▶ Dev server: http://localhost:' + port);\" && vite",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite build && vite preview"
